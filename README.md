@@ -39,6 +39,11 @@ A collection of full-stack web applications built with modern JavaScript/TypeScr
 - **Features:** Discover events, ticket types, booking with QR tickets, check-in (scan + manual), organizer & attendee & admin dashboards, notifications.
 - **Folder:** `Evently/`
 
+### 8. ChatWave — Real-Time Chat Application
+- **Stack:** Next.js (TypeScript, Tailwind, shadcn/ui, Socket.IO Client, TanStack Query) + Express + Socket.IO (TypeScript, MongoDB, Mongoose, JWT)
+- **Features:** Private/group chats, real-time messaging, presence, typing indicators, read receipts, file/image attachments (Supabase), conversation settings, message search, notifications.
+- **Folder:** `ChatWave/`
+
 ## General Setup
 
 Each project has its own `frontend/` and `backend/` (or `client/`/`server/`) folders with separate `package.json` files.
