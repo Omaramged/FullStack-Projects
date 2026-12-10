@@ -1,0 +1,10 @@
+import { io, Socket } from "socket.io-client";
+let socket: Socket | null = null;
+export function getSocket(): Socket {
+  if (!socket) {
+    const url = process.env.NEXT_PUBLIC_SOCKET_URL ?? "http://localhost:5003";
+    socket = io(url, { withCredentials: true, autoConnect: true, transports: ["websocket", "polling"] });
+  }
+  return socket;
+}
+export function disconnectSocket() { socket?.disconnect(); socket = null; }
