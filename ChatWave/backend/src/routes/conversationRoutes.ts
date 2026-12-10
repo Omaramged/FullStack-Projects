@@ -1,0 +1,15 @@
+import { Router } from "express";
+import { authenticate } from "../middleware/authenticate";
+import * as c from "../controllers/conversationController";
+const router = Router();
+router.get("/conversations", authenticate, c.list);
+router.post("/conversations", authenticate, ...c.create);
+router.get("/conversations/:id", authenticate, c.getById);
+router.put("/conversations/:id", authenticate, ...c.updateSettings);
+router.delete("/conversations/:id", authenticate, c.remove);
+router.get("/conversations/:id/messages", authenticate, c.listMessages);
+router.post("/conversations/:id/messages", authenticate, ...c.sendMessage);
+router.get("/conversations/:id/messages/search", authenticate, c.searchMessages);
+router.put("/messages/:id", authenticate, ...c.editMessage);
+router.delete("/messages/:id", authenticate, c.deleteMessage);
+export default router;
