@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { authenticate } from "../middleware/authenticate";
+import * as c from "../controllers/groupController";
+const router = Router();
+router.post("/groups", authenticate, ...c.create);
+router.put("/groups/:id", authenticate, ...c.update);
+router.post("/groups/:id/members", authenticate, ...c.addMembers);
+router.delete("/groups/:id/members/:userId", authenticate, c.removeMember);
+router.post("/groups/:id/leave", authenticate, c.leave);
+export default router;
