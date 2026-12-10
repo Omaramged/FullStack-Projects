@@ -1,0 +1,11 @@
+import { Request, Response, NextFunction } from "express";
+import { ZodSchema } from "zod";
+import { errorResponse } from "../utils/apiResponse";
+export function validate(schema: ZodSchema, source: "body" | "query" = "body") {
+  return (req: Request, res: Response, next: NextFunction): void => {
+    const result = schema.safeParse(req[source]);
+    if (!result.success) { res.status(400).json(errorResponse(result.error.issues.map((i) => i.message).join(", "))); return; }
+    if (source === "query") Object.assign(req.query, result.data); else req[source] = result.data;
+    next();
+  };
+}

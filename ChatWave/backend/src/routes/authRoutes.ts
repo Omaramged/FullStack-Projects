@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { authenticate } from "../middleware/authenticate";
+import * as c from "../controllers/authController";
+const router = Router();
+router.post("/register", ...c.register);
+router.post("/login", ...c.login);
+router.post("/logout", c.logout);
+router.get("/me", authenticate, c.me);
+router.put("/profile", authenticate, ...c.updateProfile);
+router.put("/change-password", authenticate, ...c.changePassword);
+export default router;
